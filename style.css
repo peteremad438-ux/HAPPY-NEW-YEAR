@@ -1,0 +1,789 @@
+:root {
+  --night: #0f1b3d;
+  --night2: #1d2f63;
+  --red: #d62828;
+  --gold: #ffc83d;
+  --snow: #fff;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+* {
+  box-sizing: inherit;
+}
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+body {
+  background: radial-gradient(
+    ellipse at 50% 0%,
+    var(--night2),
+    var(--night) 70%
+  );
+  color: var(--snow);
+  font-family: "Cairo", system-ui, sans-serif;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+.flake {
+  position: fixed;
+  z-index: 4;
+  top: -20px;
+  border-radius: 50%;
+  background: #fff;
+  pointer-events: none;
+  opacity: 0.8;
+  will-change: transform;
+  animation: fall linear infinite;
+}
+@keyframes fall {
+  to {
+    transform: translate3d(var(--dx, 0), 110vh, 0);
+  }
+}
+#ground {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 16vh;
+  background: linear-gradient(#e9f1ff, #cfdcf5);
+  border-radius: 50% 50% 0 0/30% 30% 0 0;
+  z-index: 0;
+}
+#stage {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 16px;
+}
+#santa {
+  width: min(68vw, 300px, 42vh);
+  height: auto;
+  overflow: visible;
+  opacity: 0;
+}
+#msg {
+  font-weight: 800;
+  font-size: clamp(22px, 6vw, 34px);
+  line-height: 1.5;
+  margin: 6px 0 0;
+  opacity: 0;
+  max-width: 92vw;
+  will-change: transform, opacity;
+}
+#pop {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 7;
+  font-size: 46px;
+  line-height: 1;
+  pointer-events: none;
+  opacity: 0;
+  will-change: transform;
+}
+.spark {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 7;
+  font-size: 20px;
+  line-height: 1;
+  pointer-events: none;
+  opacity: 0;
+}
+#next {
+  font:
+    800 18px/1 "Cairo",
+    system-ui,
+    sans-serif;
+  background: var(--gold);
+  color: #5a1010;
+  border: 0;
+  border-radius: 999px;
+  padding: 16px 32px;
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  box-shadow: 0 6px 0 #c7961a;
+}
+#next:active {
+  transform: translateY(4px);
+  box-shadow: 0 2px 0 #c7961a;
+}
+#start {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  background: var(--night);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  padding: 24px;
+}
+#start p {
+  font-weight: 800;
+  font-size: clamp(24px, 7vw, 36px);
+  margin: 0;
+  line-height: 1.5;
+}
+#start button {
+  font:
+    800 20px/1 "Cairo",
+    system-ui,
+    sans-serif;
+  background: var(--red);
+  color: #fff;
+  border: 0;
+  border-radius: 999px;
+  padding: 18px 36px;
+  cursor: pointer;
+  box-shadow: 0 6px 0 #8f1a1a;
+}
+#start button:active {
+  transform: translateY(4px);
+  box-shadow: 0 2px 0 #8f1a1a;
+}
+:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+#step2 {
+  position: fixed;
+  inset: 0;
+  height: 100vh;
+  height: 100dvh;
+  z-index: 3;
+  display: none;
+  overflow-x: hidden;
+  overflow-y: auto;
+  background: linear-gradient(
+    180deg,
+    #060a22 0%,
+    #15123f 35%,
+    #3d1a5f 68%,
+    #8a2f66 100%
+  );
+}
+#bg {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+#sky {
+  position: absolute;
+  inset: 0;
+}
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0.4;
+  will-change: transform;
+  animation: drift 12s ease-in-out infinite alternate;
+}
+#b2 {
+  animation-duration: 15s;
+  animation-direction: alternate-reverse;
+}
+#b3 {
+  animation-duration: 13s;
+}
+@keyframes drift {
+  to {
+    transform: translate3d(8vw, 5vh, 0);
+  }
+}
+.star {
+  position: absolute;
+  border-radius: 50%;
+  background: #fff;
+  animation: twinkle 2s ease-in-out infinite alternate;
+}
+@keyframes twinkle {
+  to {
+    opacity: 0.15;
+  }
+}
+.bokeh {
+  position: absolute;
+  border-radius: 50%;
+  will-change: transform;
+  animation: floaty 8s ease-in-out infinite alternate;
+}
+@keyframes floaty {
+  to {
+    transform: translate3d(var(--dx, 0), -60px, 0);
+  }
+}
+#moon {
+  position: absolute;
+  top: 7%;
+  left: 9%;
+  width: min(18vw, 90px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #fffbe8, #f6e7b4 60%, #d9c68a);
+  box-shadow: 0 0 30px 10px rgba(255, 240, 190, 0.3);
+}
+#hills {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 800 / 220;
+  min-height: 110px;
+  max-height: 38vh;
+}
+#wrap {
+  position: relative;
+  min-height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  padding: calc(58px + env(safe-area-inset-top, 0px)) 14px 9vh;
+}
+#frame {
+  position: relative;
+  width: min(92vw, 560px);
+  max-height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 12px;
+  will-change: transform;
+  border-radius: 16px;
+  transform: rotate(-3deg);
+  background: linear-gradient(
+    135deg,
+    #fbe9a6,
+    #c8922c 22%,
+    #fff1bd 46%,
+    #b07a1c 72%,
+    #f6d97e
+  );
+  box-shadow:
+    0 18px 36px rgba(0, 0, 0, 0.5),
+    inset 0 0 0 2px rgba(255, 255, 255, 0.55);
+  opacity: 0;
+}
+.rivet {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #fff7d0, #c8922c 60%, #7a4e0c);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+#lights {
+  position: absolute;
+  left: -2%;
+  top: -26px;
+  width: 104%;
+  overflow: visible;
+  pointer-events: none;
+}
+#lights circle {
+  fill: currentColor;
+  animation: tw 1.6s ease-in-out infinite;
+}
+@keyframes tw {
+  50% {
+    opacity: 0.3;
+  }
+}
+#paper {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  border-radius: 8px;
+  padding: clamp(22px, 5vh, 36px) clamp(16px, 4.5vw, 28px)
+    clamp(14px, 3vh, 24px);
+  color: #4a1a1a;
+  text-align: center;
+  background: radial-gradient(ellipse at 50% 0%, #fffdf3, #fbf0d4 70%, #f3e2b8);
+  box-shadow:
+    inset 0 0 36px rgba(150, 100, 30, 0.3),
+    0 0 0 2px #b07a1c;
+}
+#paper::before {
+  content: "";
+  position: absolute;
+  inset: 9px;
+  border: 1.5px dashed rgba(190, 30, 40, 0.5);
+  border-radius: 4px;
+  pointer-events: none;
+}
+#title {
+  font:
+    700 clamp(24px, min(7vw, 4.6vh), 38px)/1.3 "Amiri",
+    serif;
+  color: #a4161a;
+  margin: 0 0 2px;
+}
+.orn {
+  color: #c8922c;
+  letter-spacing: 0.5em;
+  margin: 2px 0 8px;
+  font-size: 14px;
+}
+#text {
+  font:
+    500 clamp(15px, min(4.1vw, 2.5vh), 19px)/1.85 "Noto Naskh Arabic",
+    serif;
+  text-align: justify;
+  text-justify: inter-word;
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(8px, 1.5vh, 14px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: #c8922c transparent;
+}
+#text p {
+  margin: 0;
+}
+.message-greeting {
+  color: #a4161a;
+  font:
+    700 clamp(17px, 4.5vw, 22px)/1.4 "Amiri",
+    serif;
+  text-align: center;
+}
+.message-quote {
+  align-self: center;
+  max-width: 100%;
+  margin: 0;
+  padding: 5px 14px;
+  border-inline: 2px solid #c8922c;
+  border-radius: 4px;
+  color: #8d2725;
+  font-weight: 700;
+  text-align: center;
+}
+.message-copy {
+  text-align: justify;
+}
+.message-signoff {
+  display: inline;
+  margin-inline-start: 4px;
+  color: #a4161a;
+  font-family: "Amiri", serif;
+  font-weight: 700;
+}
+#sign {
+  font:
+    700 20px "Amiri",
+    serif;
+  color: #a4161a;
+  text-align: left;
+  flex: none;
+}
+#mute {
+  position: fixed;
+  z-index: 6;
+  top: calc(12px + env(safe-area-inset-top, 0px));
+  left: 12px;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(20, 18, 63, 0.55);
+  color: #fff;
+  font-size: 20px;
+  cursor: pointer;
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ===== زرار "فيه حاجة كمان" ===== */
+#moreWrap {
+  flex: none;
+  margin-top: 8px;
+  text-align: center;
+}
+#more {
+  font:
+    800 16px/1 "Cairo",
+    system-ui,
+    sans-serif;
+  background: var(--red);
+  color: #fff;
+  border: 0;
+  border-radius: 999px;
+  padding: 12px 26px;
+  cursor: pointer;
+  box-shadow: 0 5px 0 #8f1a1a;
+}
+#more:active {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 #8f1a1a;
+}
+
+/* ===== الصفحة التالتة: صور متعلقة على سلك النور ===== */
+#step3 {
+  position: fixed;
+  inset: 0;
+  height: 100vh;
+  height: 100dvh;
+  z-index: 3;
+  display: none;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+#s3in {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: calc(60px + env(safe-area-inset-top, 0px)) 14px 8vh;
+}
+#title3 {
+  font:
+    700 clamp(26px, 7vw, 40px) / 1.3 "Amiri",
+    serif;
+  color: #ffe9a8;
+  margin: 0;
+  text-shadow: 0 0 18px rgba(255, 200, 80, 0.5);
+}
+.orn3 {
+  margin: 2px 0 6px;
+}
+.pols {
+  --w: min(43vw, 200px, 21vh);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 26px 14px;
+  width: calc(var(--w) * 2 + 18px);
+  margin-top: 14px;
+}
+.slot {
+  position: relative;
+  width: var(--w);
+}
+/* السلك + اللمبات (ثابت ومبيتحركش مع الصورة) */
+.slot::before {
+  content: "";
+  position: absolute;
+  top: -6px;
+  height: 12px;
+  inset-inline: -8px;
+  pointer-events: none;
+  background:
+    radial-gradient(circle, #ffd25a 0 3px, transparent 4px) 0 50% / 28px 12px
+      repeat-x,
+    linear-gradient(rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0.4)) 0 50% /
+      100% 2px no-repeat;
+  filter: drop-shadow(0 0 4px rgba(255, 210, 90, 0.7));
+  animation: tw 2.2s ease-in-out infinite;
+}
+.slot:nth-child(1)::before {
+  inset-inline-start: -18vw;
+}
+.slot:nth-child(2)::before {
+  inset-inline-end: -18vw;
+}
+.slot:nth-child(3)::before {
+  inset-inline: -40vw;
+}
+.pol {
+  position: relative;
+  margin: 14px 0 0;
+  background: #fffdf3;
+  padding: 8px 8px 6px;
+  border-radius: 3px;
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.45);
+  color: #4a1a1a;
+  opacity: 0;
+  will-change: transform;
+}
+.pol::before {
+  /* مشبك */
+  content: "";
+  position: absolute;
+  top: -11px;
+  left: 50%;
+  width: 12px;
+  height: 22px;
+  margin-left: -6px;
+  border-radius: 3px;
+  background: linear-gradient(#f1c65a, #a8741a);
+  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.45);
+  z-index: 2;
+}
+.pol .ph {
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: #e9dfc4;
+}
+.pol img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.pol figcaption {
+  font:
+    700 clamp(13px, 3.6vw, 17px) / 1.4 "Aref Ruqaa",
+    "Amiri",
+    serif;
+  color: #a4161a;
+  text-align: center;
+  padding: 8px 2px 4px;
+  min-height: 3.4em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.empty .pol {
+  background: rgba(30, 22, 72, 0.78);
+  border: 2px dashed rgba(255, 210, 120, 0.8);
+  box-shadow: 0 0 24px rgba(255, 210, 120, 0.2);
+  cursor: pointer;
+}
+.empty .pol .ph {
+  background: transparent;
+  display: grid;
+  place-items: center;
+}
+.empty .pol figcaption {
+  font-family: "Noto Naskh Arabic", serif;
+  font-weight: 600;
+  color: #ffe9a8;
+}
+.heart {
+  color: #ff7a95;
+  font-size: clamp(38px, 11vw, 56px);
+  line-height: 1;
+  text-shadow: 0 0 18px rgba(255, 90, 130, 0.7);
+  animation: beat 1.6s ease-in-out infinite;
+}
+@keyframes beat {
+  50% {
+    transform: scale(1.2);
+  }
+}
+#end3 {
+  font:
+    700 clamp(18px, 5vw, 24px) / 1.5 "Amiri",
+    serif;
+  color: #fff;
+  margin: 22px 0 0;
+  text-shadow: 0 0 14px rgba(255, 200, 120, 0.6);
+}
+@media (min-width: 720px) and (min-aspect-ratio: 1/1) {
+  .pols {
+    --w: min(220px, 30vh, 24vw);
+    gap: 30px 26px;
+    width: calc(var(--w) * 3 + 52px + 8px);
+  }
+  .slot.him {
+    order: 1;
+  }
+  .slot.empty {
+    order: 2;
+  }
+  .slot.her {
+    order: 3;
+  }
+  .slot::before {
+    inset-inline: -13px;
+  }
+  .slot:nth-child(1)::before {
+    inset-inline-start: -25vw;
+  }
+  .slot:nth-child(2)::before {
+    inset-inline-end: -25vw;
+  }
+  .slot:nth-child(3)::before {
+    inset-inline: -13px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .heart,
+  .slot::before {
+    animation: none;
+  }
+}
+
+/* ===== الصفحة الرابعة: الفيديو ===== */
+#more2 {
+  font: 800 16px/1 "Cairo", system-ui, sans-serif;
+  background: var(--red);
+  color: #fff;
+  border: 0;
+  border-radius: 999px;
+  padding: 12px 26px;
+  margin-top: 18px;
+  cursor: pointer;
+  opacity: 0;
+  box-shadow: 0 5px 0 #8f1a1a;
+}
+#more2:active {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 #8f1a1a;
+}
+#step4 {
+  position: fixed;
+  inset: 0;
+  height: 100vh;
+  height: 100dvh;
+  z-index: 4;
+  display: none;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+#s4in {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: calc(60px + env(safe-area-inset-top, 0px)) 14px 8vh;
+}
+#title4 {
+  font: 700 clamp(26px, 7vw, 40px) / 1.3 "Amiri", serif;
+  color: #ffe9a8;
+  margin: 0;
+  text-shadow: 0 0 18px rgba(255, 200, 80, 0.5);
+}
+#vframe {
+  position: relative;
+  width: fit-content;
+  max-width: 88vw;
+  margin: 18px auto 0;
+  padding: 12px;
+  border-radius: 16px;
+  transform: rotate(-4deg);
+  will-change: transform;
+  opacity: 0;
+  background: linear-gradient(
+    135deg,
+    #fbe9a6,
+    #c8922c 22%,
+    #fff1bd 46%,
+    #b07a1c 72%,
+    #f6d97e
+  );
+  box-shadow:
+    0 18px 36px rgba(0, 0, 0, 0.5),
+    inset 0 0 0 2px rgba(255, 255, 255, 0.55);
+}
+.vscreen {
+  border-radius: 8px;
+  overflow: hidden;
+  background: #000;
+  box-shadow: 0 0 0 2px #b07a1c;
+}
+.vscreen video {
+  display: block;
+  width: auto;
+  height: auto;
+  min-width: 220px;
+  max-width: min(calc(88vw - 24px), 520px);
+  max-height: 58vh;
+  max-height: 58dvh;
+  object-fit: contain;
+  background: #000;
+}
+
+/* ===== الصفحة الخامسة: نجمة وأمنية ===== */
+#more3 {
+  font: 800 16px/1 "Cairo", system-ui, sans-serif;
+  background: var(--red);
+  color: #fff;
+  border: 0;
+  border-radius: 999px;
+  padding: 12px 26px;
+  margin-top: 22px;
+  cursor: pointer;
+  opacity: 0;
+  box-shadow: 0 5px 0 #8f1a1a;
+}
+#more3:active {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 #8f1a1a;
+}
+#step5 {
+  position: fixed;
+  inset: 0;
+  height: 100vh;
+  height: 100dvh;
+  z-index: 5;
+  display: none;
+  overflow-x: hidden;
+  overflow-y: auto;
+  background: radial-gradient(ellipse at 50% 0%, #1d2f63, #0a1230 70%);
+}
+#sky5 {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+#shoot {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 170px;
+  height: 3px;
+  border-radius: 3px;
+  transform-origin: 0 50%;
+  background: linear-gradient(90deg, #fff, rgba(255, 233, 168, 0.5) 40%, transparent);
+  filter: drop-shadow(0 0 8px #ffe9a8);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+#s5in {
+  position: relative;
+  z-index: 1;
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: calc(60px + env(safe-area-inset-top, 0px)) 22px 8vh;
+}
+#ask5 {
+  font: 700 clamp(28px, 8vw, 44px) / 1.3 "Amiri", serif;
+  color: #ffe9a8;
+  margin: 0;
+  opacity: 0;
+  text-shadow: 0 0 20px rgba(255, 200, 80, 0.6);
+}
+#wish5 {
+  font: 600 clamp(18px, 5vw, 24px) / 2 "Noto Naskh Arabic", serif;
+  color: #fff;
+  max-width: min(90vw, 520px);
+  min-height: 9em;
+  margin: 0;
+  text-shadow: 0 0 14px rgba(255, 200, 120, 0.5);
+}
+#sign5 {
+  font: 700 22px "Amiri", serif;
+  color: #ffe9a8;
+  opacity: 0;
+}

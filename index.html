@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>🎅 Nonty</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@800&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Aref+Ruqaa:wght@400;700&display=swap"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div id="ground"></div>
+
+    <div id="start">
+      <p>🎁<br />Happy New Year</p>
+      <button id="go">؟؟؟؟؟</button>
+    </div>
+
+    <div id="stage">
+      <svg id="santa" viewBox="0 0 300 420" aria-label="بابا نويل">
+        <ellipse cx="150" cy="402" rx="85" ry="9" fill="#000" opacity=".25" />
+        <g id="body">
+          <!-- boots -->
+          <rect x="112" y="350" width="34" height="46" rx="10" fill="#1b1b1b" />
+          <rect x="154" y="350" width="34" height="46" rx="10" fill="#1b1b1b" />
+          <!-- bag -->
+          <g id="bag">
+            <path
+              d="M32 262Q24 205 70 192Q116 205 106 262Q100 298 69 300Q38 298 32 262Z"
+              fill="#9a6232"
+            />
+            <path
+              d="M52 200l18-14 18 14"
+              fill="none"
+              stroke="#6b3f1a"
+              stroke-width="7"
+              stroke-linecap="round"
+            />
+            <rect
+              x="50"
+              y="170"
+              width="26"
+              height="22"
+              rx="3"
+              fill="#2a9d8f"
+              transform="rotate(-12 63 181)"
+            />
+            <rect
+              x="66"
+              y="164"
+              width="24"
+              height="24"
+              rx="3"
+              fill="#ffc83d"
+              transform="rotate(10 78 176)"
+            />
+            <path
+              d="M45 232h50M70 205v85"
+              stroke="#6b3f1a"
+              stroke-width="3"
+              opacity=".35"
+            />
+          </g>
+          <!-- torso -->
+          <ellipse cx="150" cy="272" rx="72" ry="96" fill="#d62828" />
+          <rect x="143" y="195" width="14" height="168" rx="7" fill="#fff" />
+          <rect x="80" y="282" width="140" height="22" fill="#1b1b1b" />
+          <rect x="135" y="278" width="30" height="30" rx="4" fill="#ffc83d" />
+          <rect x="143" y="286" width="14" height="14" rx="2" fill="#d62828" />
+          <!-- left arm holds bag -->
+          <path
+            d="M92 220L78 252"
+            stroke="#d62828"
+            stroke-width="26"
+            stroke-linecap="round"
+          />
+          <circle cx="76" cy="258" r="13" fill="#fff" />
+          <!-- waving arm -->
+          <g id="armR">
+            <path
+              d="M205 206L256 160"
+              stroke="#d62828"
+              stroke-width="26"
+              stroke-linecap="round"
+            />
+            <circle cx="260" cy="155" r="14" fill="#fff" />
+          </g>
+          <!-- head -->
+          <circle cx="150" cy="152" r="44" fill="#ffd9b8" />
+          <path
+            d="M104 152Q104 224 150 232Q196 224 196 152Q150 190 104 152Z"
+            fill="#fff"
+          />
+          <ellipse
+            cx="132"
+            cy="176"
+            rx="22"
+            ry="11"
+            fill="#fff"
+            transform="rotate(14 132 176)"
+          />
+          <ellipse
+            cx="168"
+            cy="176"
+            rx="22"
+            ry="11"
+            fill="#fff"
+            transform="rotate(-14 168 176)"
+          />
+          <circle cx="150" cy="160" r="8" fill="#f2a08a" />
+          <g id="eyes">
+            <circle cx="134" cy="143" r="4.5" fill="#1b1b1b" />
+            <circle cx="166" cy="143" r="4.5" fill="#1b1b1b" />
+          </g>
+          <path
+            d="M130 118Q134 112 140 116M160 116Q166 112 170 118"
+            stroke="#fff"
+            stroke-width="5"
+            fill="none"
+            stroke-linecap="round"
+          />
+          <!-- hat -->
+          <path d="M104 128Q112 48 202 84Q190 108 196 128Z" fill="#d62828" />
+          <rect x="99" y="120" width="102" height="24" rx="12" fill="#fff" />
+          <circle id="pom" cx="206" cy="84" r="13" fill="#fff" />
+          <g id="gift" style="opacity: 0">
+            <rect
+              id="giftBox"
+              x="58"
+              y="170"
+              width="26"
+              height="26"
+              rx="3"
+              fill="#e63946"
+            />
+            <path d="M71 170v26M58 183h26" stroke="#fff" stroke-width="4" />
+          </g>
+        </g>
+        <g id="ho" style="opacity: 0">
+          <rect x="6" y="26" width="116" height="46" rx="23" fill="#fff" />
+          <polygon points="88,70 106,70 112,100" fill="#fff" />
+          <text
+            x="64"
+            y="58"
+            text-anchor="middle"
+            font-family="Cairo,system-ui,sans-serif"
+            font-size="22"
+            font-weight="800"
+            fill="#d62828"
+          >
+            Ho Ho Ho!
+          </text>
+        </g>
+      </svg>
+      <p id="msg">
+        فيه حد قالي وصل الرسالة دي لاجمل بنت ف العالم تسمحي تقبليها ؟🎁
+      </p>
+      <button id="next">اسمح طبعا</button>
+    </div>
+
+    <div id="step2">
+      <div id="bg">
+        <div
+          class="blob"
+          id="b1"
+          style="
+            width: 70vmax;
+            height: 70vmax;
+            left: -25vmax;
+            top: -20vmax;
+            background: radial-gradient(circle, #19d3a3 0%, transparent 68%);
+          "
+        ></div>
+        <div
+          class="blob"
+          id="b2"
+          style="
+            width: 65vmax;
+            height: 65vmax;
+            right: -25vmax;
+            top: 5vh;
+            background: radial-gradient(circle, #7b5cff 0%, transparent 68%);
+          "
+        ></div>
+        <div
+          class="blob"
+          id="b3"
+          style="
+            width: 60vmax;
+            height: 60vmax;
+            left: 10vw;
+            bottom: -25vmax;
+            background: radial-gradient(circle, #ff5fa2 0%, transparent 68%);
+          "
+        ></div>
+        <div id="moon"></div>
+        <div id="sky"></div>
+        <svg
+          id="hills"
+          viewBox="0 0 800 220"
+          preserveAspectRatio="xMidYMax slice"
+          aria-hidden="true"
+        >
+          <defs>
+            <symbol id="tree" viewBox="0 0 60 100">
+              <path
+                d="M30 0L50 34H40L56 64H44L60 96H0L16 64H4L20 34H10Z"
+                fill="#0c3a2c"
+              />
+              <path d="M30 0L38 14L30 11L22 14Z" fill="#fff" />
+              <circle cx="24" cy="40" r="3" fill="#ffd25a" />
+              <circle cx="37" cy="62" r="3" fill="#ff5f7e" />
+              <circle cx="20" cy="80" r="3" fill="#7fd6ff" />
+              <circle cx="42" cy="86" r="3" fill="#ffd25a" />
+            </symbol>
+          </defs>
+          <path
+            d="M0 120Q150 70 300 110T600 100T800 88V220H0Z"
+            fill="#1c2a63"
+          />
+          <use href="#tree" x="50" y="58" width="40" height="66" />
+          <use href="#tree" x="105" y="78" width="28" height="46" />
+          <use href="#tree" x="340" y="84" width="26" height="44" />
+          <use href="#tree" x="655" y="50" width="42" height="70" />
+          <use href="#tree" x="715" y="70" width="30" height="50" />
+          <path d="M0 172Q200 132 400 166T800 150V220H0Z" fill="#e6efff" />
+          <use href="#tree" x="10" y="112" width="52" height="86" />
+          <use href="#tree" x="738" y="100" width="56" height="92" />
+        </svg>
+      </div>
+      <div id="wrap">
+        <div id="frame">
+          <svg id="lights" viewBox="0 0 400 46" aria-hidden="true">
+            <path
+              d="M0 8Q200 26 400 8"
+              fill="none"
+              stroke="#2a2a2a"
+              stroke-width="2"
+            />
+            <circle cx="40" cy="17" r="5" style="color: #ff4d5e" />
+            <circle
+              cx="80"
+              cy="20"
+              r="5"
+              style="color: #ffd25a; animation-delay: -0.4s"
+            />
+            <circle
+              cx="120"
+              cy="21.6"
+              r="5"
+              style="color: #5be37d; animation-delay: -0.8s"
+            />
+            <circle
+              cx="160"
+              cy="22.6"
+              r="5"
+              style="color: #6fb6ff; animation-delay: -1.2s"
+            />
+            <circle
+              cx="200"
+              cy="23"
+              r="5"
+              style="color: #ff7ad1; animation-delay: -0.2s"
+            />
+            <circle
+              cx="240"
+              cy="22.6"
+              r="5"
+              style="color: #ff4d5e; animation-delay: -0.6s"
+            />
+            <circle
+              cx="280"
+              cy="21.6"
+              r="5"
+              style="color: #ffd25a; animation-delay: -1s"
+            />
+            <circle
+              cx="320"
+              cy="20"
+              r="5"
+              style="color: #5be37d; animation-delay: -1.4s"
+            />
+            <circle
+              cx="360"
+              cy="17"
+              r="5"
+              style="color: #6fb6ff; animation-delay: -0.5s"
+            />
+          </svg>
+          <i class="rivet" style="top: 4px; right: 4px"></i
+          ><i class="rivet" style="top: 4px; left: 4px"></i
+          ><i class="rivet" style="bottom: 4px; right: 4px"></i
+          ><i class="rivet" style="bottom: 4px; left: 4px"></i>
+          <div id="paper">
+            <!-- ✍️ اكتب رسالتك هنا: غيّر العنوان (#title) والنص (#text) والإمضاء (#sign) -->
+            <h2 id="title">2027 with my Queen</h2>
+            <div class="orn">✦ ❄ ✦</div>
+            <div id="text">
+              <p class="message-greeting" lang="en" dir="ltr">
+                Happy New Year, my beautiful soul❤️
+              </p>
+              <blockquote class="message-quote">
+<p id="text">
+<blockquote>
+<mark>ياللي ابتديت الحب معاك عمري الحقيقي ابتدى وياك</mark>
+</blockquote>
+
+<p class="message-copy">
+<center>
+إهداء للبنت اللي من خلالها عرفت يعني إيه حب بجد واللي وجودها في حياتي خلى حاجات كتير أجمل
+</center>
+<br />
+مع بداية سنة جديدة حابب أقولك إنك من أجمل الحاجات اللي حصلتلي وإن وجودك في حياتي نعمة بشكر ربنا عليها كل يوم
+
+يمكن مش بعرف أعبر عن كل اللي جوايا بالكلام بس الحقيقة إنك غالية عليا بطريقة أكبر من أي كلام وإنك مش مجرد شخص بحبه انتي حد وجوده بيفرق معايا وبيخليني أشوف الدنيا بشكل أحلى
+
+بتمنى السنة دي تكون سنة خير وفرحة عليكي وتحققي فيها كل حاجة نفسك فيها وربنا يعوضك عن أي تعب عديتي بيه ويفرح قلبك فرحة كبيرة تليق بيكي
+
+نفسي أشوفك دايما مبسوطة وناجحة وفخورة بنفسك وبكل خطوة بتاخديها ونفسي أكون من الناس اللي وجودهم في حياتك بيضيفلك حاجة حلوة حتى لو بسيطة
+
+ومهما الأيام اتغيرت أتمنى تفضلي عارفة إن فيه حد بيتمنالك الخير من قلبه وبيفرح لفرحتك وبيشوف سعادتك حاجة تستاهل كل الدعوات الحلوة
+
+مش عارف السنة الجديدة مخبية لينا إيه ولا الأيام هتاخدنا لفين بس عارف إن وجودك في حياتي من أجمل الحكايات اللي عشتها وإن ليكي مكان جوايا عمره ما كان عادي
+
+كل سنة وانتي طيبة يا نونووو
+كل سنة وانتي أقرب لأحلامك
+كل سنة وضحكتك منورة الدنيا
+وكل سنة وانتي أجمل صدفة وأحن نعمة وأغلى حكاية في قلبي
+
+يارب تكون سنة حلوة عليكي شبه قلبك وتكون بداية لكل حاجة نفسك فيها
+
+<br />
+
+<strong>
+وادعيلي ربنا يوفقني ويقدرني إني أحقق اللي نفسي فيه وأجيلك في يوم وأطلبك من أهلك قدام الناس وأنا رافع راسي وفخور بنفسي
+</strong>
+
+<span class="message-signoff" lang="en" dir="ltr">
+I love you more than words can ever explain❤️
+</span>
+</p>
+            </div>
+            <div id="sign">♡ 𝑝𝑒𝑡𝑒𝑟</div>
+            <div id="moreWrap"><button id="more">فيه حاجة كمان 🎁</button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="step3">
+      <div id="s3in">
+        <!-- ✍️ غيّر العنوان (#title3) والكابشنات (figcaption) والجملة الأخيرة (#end3) من هنا -->
+        <h2 id="title3">٢٠٢٧ بتبدأ بيكي</h2>
+        <div class="orn orn3">✦ ❄ ✦</div>
+        <div class="pols">
+          <div class="slot him">
+            <figure class="pol" data-rot="-3">
+              <div class="ph">
+                <img
+                  src="IMG-20260918-WA0196.jpg"
+                  alt=""
+                  style="object-position: 50% 30%"
+                />
+              </div>
+              <figcaption>واحد بيحبك من كل قلبه</figcaption>
+            </figure>
+          </div>
+          <div class="slot her">
+            <figure class="pol" data-rot="2.5">
+              <div class="ph">
+                <img
+                  src="IMG-20261201-WA0002.jpg"
+                  alt=""
+                  style="object-position: 50% 22%"
+                />
+              </div>
+              <figcaption>أجمل صدفة في حياتي</figcaption>
+            </figure>
+          </div>
+          <div class="slot empty">
+            <figure class="pol" data-rot="-1.5">
+              <div class="ph"><span class="heart">♡</span></div>
+              <figcaption>مستني اللحظة اللي هنحط فيها صورتنا مع بعض</figcaption>
+            </figure>
+          </div>
+        </div>
+        <p id="end3">happy New Year Nonoooo</p>
+        <button id="more2">فيه حاجة كمان 🎁</button>
+      </div>
+    </div>
+    <div id="step4">
+      <div id="s4in">
+        <h2 id="title4">حاجة أخيرة ليكي</h2>
+        <div class="orn orn4">✦ ❄ ✦</div>
+        <div id="vframe">
+          <i class="rivet" style="top: 4px; right: 4px"></i>
+          <i class="rivet" style="top: 4px; left: 4px"></i>
+          <i class="rivet" style="bottom: 4px; right: 4px"></i>
+          <i class="rivet" style="bottom: 4px; left: 4px"></i>
+          <div class="vscreen">
+            <!-- 🎬 حط لينك الفيديو هنا -->
+            <video
+              id="vid"
+              src="https://res.cloudinary.com/dbg6mw0g9/video/upload/VID-20261202-WA0000_hsktn5.mp4"
+              poster="Picsart_26-12-02_01-28-33-339.jpg"
+              controls
+              playsinline
+              preload="metadata"
+            ></video>
+          </div>
+        </div>
+        <button id="more3">فيه حاجة كمان 🎁</button>
+      </div>
+    </div>
+    <div id="step5">
+      <div id="sky5"></div>
+      <div id="shoot"></div>
+      <div id="s5in">
+        <p id="ask5">اتمنيتي إيه؟ ✨</p>
+        <!-- ✍️ غيّر فقرة الختام من هنا (#wish5) والإمضاء (#sign5) -->
+        <p
+          id="wish5"
+          data-text=" يارب سنة 2027 تبقى أحلى سنة ليكي وإني أفضل جنبك في كل خطوة فيها وإن شاء الله ييجي اليوم اللي كل حاجة حلوة بنحلم بيها تبقى حقيقة. كل سنة وانتي طيبة يا نونو 🤍"
+        ></p>
+        <div id="sign5">♡ 𝑝𝑒𝑡𝑒𝑟</div>
+      </div>
+    </div>
+    <div id="pop" aria-hidden="true">🎁</div>
+    <button id="mute" aria-label="كتم الموسيقى">🔊</button>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="script.js" defer></script>
+  </body>
+</html>
